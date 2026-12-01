@@ -48,12 +48,18 @@ MAX_TEXT_CHARS = 2000
 # =========================================================
 # PYDANTIC MODELS
 # =========================================================
+class Milestone(BaseModel):
+    title: str | None = None
+    description: str | None = None
+
 
 class Issue(BaseModel):
     number: int | None = Field(default=None, gt=0)
     title: str = Field(min_length=1)
     body: str | None = None
     url: str | None = None
+    milestone: Milestone | None = None
+
 
 class IssueRequest(BaseModel):
     issues: list[Issue | str] = Field(
@@ -141,11 +147,12 @@ def check_deadline(started):
 # =========================================================
 # PREPARE ISSUES
 # =========================================================
-
 def prepare_issues(issues):
     prepared = []
 
     for index, issue in enumerate(issues):
+
+        milestone_title = None
 
         if isinstance(issue, str):
             title = (
@@ -159,8 +166,37 @@ def prepare_issues(issues):
 
         else:
             title = issue.title.strip()
-            text = title + "\n" + (issue.body or "").strip()
             number = issue.number
+
+            # Teks utama issue
+            text = title + "\n" + (issue.body or "").strip()
+
+            # Mengambil konteks milestone jika tersedia
+            if issue.milestone:
+                milestone_title = (
+                    issue.milestone.title or ""
+                ).strip()
+
+                milestone_description = (
+                    issue.milestone.description or ""
+                ).strip()
+
+                milestone_parts = [
+                    part
+                    for part in [
+                        milestone_title,
+                        milestone_description
+                    ]
+                    if part
+                ]
+
+                if milestone_parts:
+                    milestone_text = " ".join(
+                        milestone_parts
+                    )
+
+                    text += "\nMilestone: " + milestone_text
+                    print(f"[MILESTONE] Issue #{number}: {milestone_text}")
 
         if not text.strip() or not title:
             raise HTTPException(
@@ -173,7 +209,8 @@ def prepare_issues(issues):
             "number": number,
             "title": title[:200],
             "text": text[:MAX_TEXT_CHARS],
-            "text_truncated": len(text) > MAX_TEXT_CHARS
+            "text_truncated": len(text) > MAX_TEXT_CHARS,
+            "milestone": milestone_title
         })
 
     return prepared

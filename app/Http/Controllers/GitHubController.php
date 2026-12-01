@@ -160,6 +160,13 @@ class GitHubController extends Controller
                         ),
                         'state' => $issue['state'],
                         'url' => $issue['html_url'],
+                    // Milestone metadata
+                    'milestone' => isset($issue['milestone'])
+                        ? [
+                            'title' => $issue['milestone']['title'] ?? '',
+                            'description' => $issue['milestone']['description'] ?? '',
+                            ]
+                        : null,
                     ]);
 
                     if ($issues->count() >= $limit) {
