@@ -1,4 +1,59 @@
 import { auth } from '../firebase';
+import { onAuthStateChanged } from 'firebase/auth';
+
+// DEBUG sementara untuk BDD
+window.__feedbackriseAuth = auth;
+function waitForFirebaseUser(auth) {
+    return new Promise((resolve, reject) => {
+        let unsubscribe = null;
+        let finished = false;
+
+        const timeoutId = setTimeout(() => {
+            if (finished) return;
+
+            finished = true;
+
+            if (unsubscribe) {
+                unsubscribe();
+            }
+
+            reject(
+                new Error(
+                    'Firebase Auth timeout. Gagal memulihkan sesi pengguna.'
+                )
+            );
+        }, 15000);
+
+        unsubscribe = onAuthStateChanged(
+            auth,
+            (user) => {
+                if (finished) return;
+
+                finished = true;
+                clearTimeout(timeoutId);
+
+                if (unsubscribe) {
+                    unsubscribe();
+                }
+
+                resolve(user);
+            },
+            (error) => {
+                if (finished) return;
+
+                finished = true;
+                clearTimeout(timeoutId);
+
+                if (unsubscribe) {
+                    unsubscribe();
+                }
+
+                reject(error);
+            }
+        );
+    });
+}
+
 document.addEventListener('DOMContentLoaded', function () {
 
     // Ambil elemen form
@@ -80,13 +135,13 @@ document.addEventListener('DOMContentLoaded', function () {
         try {
 
             // Ambil user yang sedang login
-            const currentUser = auth.currentUser;
+        const currentUser = await waitForFirebaseUser(auth);
 
-            if (!currentUser) {
+        if (!currentUser) {
             throw new Error(
-            'Session pengguna tidak ditemukan. Silakan login kembali.'
+                'Session pengguna tidak ditemukan. Silakan login kembali.'
             );
-            }
+        }
 
             // Ambil Firebase ID Token
             const idToken = await currentUser.getIdToken();
