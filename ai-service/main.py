@@ -782,11 +782,11 @@ def analyze(
 
         # Menyimpan hasil analisis ke Firestore
     analysis_data = {
-    "user_id": user_id,
-
-    "input_issues": make_firestore_safe(
-        request.issues
-    ),
+        "user_id": user_id,
+        "repository": request.repository,
+        "input_issues": make_firestore_safe(
+            request.issues
+        ),
 
         "total_issues": len(issues),
 

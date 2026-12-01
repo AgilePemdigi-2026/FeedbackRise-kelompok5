@@ -4,4 +4,4 @@ module.exports = {
         require: ['tests/bdd/step-definitions/**/*.js'],
         format: ['progress']
     }
-};
+}; 
