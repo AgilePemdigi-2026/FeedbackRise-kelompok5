@@ -36,38 +36,43 @@
     </nav>
 
     <!-- PROFILE -->
-    <div class="profile-container">
+<div class="profile-container">
 
-        <button
-            type="button"
-            class="profile-button"
-            id="profileButton"
-            aria-label="Profile"
-            aria-expanded="false"
+    <!-- USERNAME -->
+    <span id="navbarUsername" class="navbar-username"></span>
+
+    <button
+        type="button"
+        class="profile-button"
+        id="profileButton"
+        aria-label="Profile"
+        aria-expanded="false"
+    >
+        <!-- SVG profile kamu tetap sama -->
+        <svg
+            width="27"
+            height="27"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
         >
-            <svg
-                width="27"
-                height="27"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-            >
-                <circle
-                    cx="12"
-                    cy="8"
-                    r="4"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                />
+            <circle
+                cx="12"
+                cy="8"
+                r="4"
+                stroke="currentColor"
+                stroke-width="1.6"
+            />
 
-                <path
-                    d="M4.5 21C4.5 16.8 7.5 14 12 14C16.5 14 19.5 16.8 19.5 21"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                />
-            </svg>
-        </button>
+            <path
+                d="M4.5 21C4.5 16.8 7.5 14 12 14C16.5 14 19.5 16.8 19.5 21"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+            />
+        </svg>
+    </button>
+
 
         <!-- PROFILE DROPDOWN -->
         <div class="profile-menu" id="profileMenu">

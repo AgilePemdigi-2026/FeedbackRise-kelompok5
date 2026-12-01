@@ -1,4 +1,8 @@
 import { auth } from '../firebase';
+import { auth, db } from '../firebase';
+import { onAuthStateChanged } from 'firebase/auth';
+import { doc, getDoc } from 'firebase/firestore';
+
 document.addEventListener('DOMContentLoaded', function () {
 
     // Ambil elemen form

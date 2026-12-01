@@ -113,6 +113,12 @@
     height: 27px;
 }
 
+.navbar-username {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    white-space: nowrap;
+}
 
 /* =====================================
    PROFILE DROPDOWN

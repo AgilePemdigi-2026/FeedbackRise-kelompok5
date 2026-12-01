@@ -150,7 +150,7 @@ class GitHubController extends Controller
                         continue;
                     }
 
-                    $issues->push([
+                   $issues->push([
                         'number' => $issue['number'],
                         'title' => $issue['title'],
                         'body' => mb_substr(
@@ -160,18 +160,30 @@ class GitHubController extends Controller
                         ),
                         'state' => $issue['state'],
                         'url' => $issue['html_url'],
-                    // Milestone metadata
-                    'milestone' => isset($issue['milestone'])
-                        ? [
-                            'title' => $issue['milestone']['title'] ?? '',
-                            'description' => $issue['milestone']['description'] ?? '',
+
+                        // Labels metadata
+                        'labels' => collect($issue['labels'] ?? [])
+                            ->pluck('name')
+                            ->values()
+                            ->all(),
+
+                        // Milestone metadata
+                        'milestone' => isset($issue['milestone'])
+                            ? [
+                                'title' => $issue['milestone']['title'] ?? null,
+                                'description' => $issue['milestone']['description'] ?? null,
+                                'state' => $issue['milestone']['state'] ?? null,
+                                'due_on' => $issue['milestone']['due_on'] ?? null,
+                                'number' => $issue['milestone']['number'] ?? null,
                             ]
-                        : null,
+                            : null,
                     ]);
 
                     if ($issues->count() >= $limit) {
                         break;
                     }
+
+                    
                 }
 
                 // Check next page from GitHub Link header

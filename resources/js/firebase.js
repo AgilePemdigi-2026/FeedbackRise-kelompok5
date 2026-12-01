@@ -11,7 +11,7 @@ import { getFirestore } from "firebase/firestore";
 const firebaseConfig = {
   apiKey: "AIzaSyD2yX6y5iBDeuYyW6gcGZT_mnz1JUAuE90",
   authDomain: "feedbackrise-db.firebaseapp.com",
-  projectId: "feedbackrise-db",
+  projectId: "feedbackrise-db", 
   storageBucket: "feedbackrise-db.firebasestorage.app",
   messagingSenderId: "613138262691",
   appId: "1:613138262691:web:0b9763932418a14743ed16",

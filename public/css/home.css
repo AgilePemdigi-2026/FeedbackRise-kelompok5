@@ -871,7 +871,8 @@ a {
     width: 290px;
     max-width: 100%;
     height: auto;
-    object-fit: contain;
+    -o-object-fit: contain;
+       object-fit: contain;
     margin-bottom: 28px;
 }
 
@@ -909,7 +910,8 @@ a {
     width: 36px;
     height: 36px;
     flex-shrink: 0;
-    object-fit: contain;
+    -o-object-fit: contain;
+       object-fit: contain;
 }
 
 .footer-contact-text {
