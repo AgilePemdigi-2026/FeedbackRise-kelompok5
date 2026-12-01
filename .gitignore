@@ -19,4 +19,6 @@ ai-service/serviceAccountKey.json
 # Python cache
 __pycache__/
 *.py[cod]
+
+# BDD Playwright auth state
 tests/bdd/.auth/

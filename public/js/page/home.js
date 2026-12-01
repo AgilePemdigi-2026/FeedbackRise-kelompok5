@@ -61161,11 +61161,7 @@ document.addEventListener('DOMContentLoaded', function () {
               break;
             }
             throw new Error(data.message || data.detail || 'Analisis gagal. Silakan coba kembali.');
-<<<<<<< HEAD
           case 13:
-=======
-          case 12:
->>>>>>> ef244d3cf78bd51aaac71269eac3415de4635b03
             // Simpan hasil analisis ke sessionStorage
             sessionStorage.setItem('feedbackriseAnalysis', JSON.stringify(data));
             console.log('Hasil analisis berhasil disimpan:', data);
