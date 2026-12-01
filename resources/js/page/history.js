@@ -1,18 +1,18 @@
-import { auth } from '../firebase';
-import { onAuthStateChanged } from 'firebase/auth';
+import { auth } from "../firebase";
+import { onAuthStateChanged } from "firebase/auth";
 
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener("DOMContentLoaded", function () {
 
-    const ANALYSIS_KEY = 'feedbackriseAnalysis';
+    const ANALYSIS_KEY = "feedbackriseAnalysis";
 
-    const list = document.getElementById('historyList');
-    const countBadge = document.getElementById('historyCount');
-    const searchInput = document.getElementById('historySearch');
-    const emptyState = document.getElementById('historyEmpty');
-    const noResult = document.getElementById('historyNoResult');
+    const list = document.getElementById("historyList");
+    const countBadge = document.getElementById("historyCount");
+    const searchInput = document.getElementById("historySearch");
+    const emptyState = document.getElementById("historyEmpty");
+    const noResult = document.getElementById("historyNoResult");
 
     if (!list || !countBadge || !searchInput || !emptyState || !noResult) {
-        console.error('Elemen halaman histori tidak ditemukan.');
+        console.error("Elemen halaman histori tidak ditemukan.");
         return;
     }
 
@@ -23,112 +23,122 @@ document.addEventListener('DOMContentLoaded', function () {
         '</svg>';
 
     let items = [];
-    let currentUser = null;
-    let isLoading = true;
 
     // =====================================
     // FIREBASE AUTHENTICATION
     // =====================================
 
-    function waitForUser() {
-        return new Promise(function (resolve, reject) {
-            let unsubscribe = () => {};
+    async function getAuthToken() {
 
-            unsubscribe = onAuthStateChanged(
-                auth,
-                function (user) {
-                    unsubscribe();
+        const currentUser = auth.currentUser;
 
-                    if (!user) {
-                        reject(new Error(
-                            'Session pengguna tidak ditemukan. Silakan login kembali.'
-                        ));
-                        return;
-                    }
-
-                    resolve(user);
-                },
-                function (error) {
-                    unsubscribe();
-                    reject(error);
-                }
-            );
-        });
-    }
-
-    async function getAuthHeaders() {
         if (!currentUser) {
-            throw new Error('Silakan login kembali.');
+            throw new Error(
+                "Sesi pengguna tidak ditemukan. Silakan login kembali."
+            );
         }
 
-        const idToken = await currentUser.getIdToken();
+        if (!currentUser.uid) {
+            throw new Error("Firebase UID tidak ditemukan.");
+        }
 
-        return {
-            'Authorization': `Bearer ${idToken}`,
-            'Accept': 'application/json',
-            'Content-Type': 'application/json'
-        };
+        return await currentUser.getIdToken();
     }
 
     // =====================================
-    // API HISTORY
+    // REQUEST API
     // =====================================
 
-    async function loadHistory() {
+    async function apiRequest(url, options = {}) {
+
+        const token = await getAuthToken();
+
+        const response = await fetch(url, {
+            ...options,
+            headers: {
+                Accept: "application/json",
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+                ...(options.headers || {})
+            }
+        });
+
+        const responseText = await response.text();
+
+        let result = {};
+
         try {
-            const headers = await getAuthHeaders();
-
-            const response = await fetch('/api/history', {
-                method: 'GET',
-                headers: headers
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(
-                    data.message || 'Gagal mengambil histori analisis.'
-                );
-            }
-
-            items = Array.isArray(data.history)
-                ? data.history
-                : [];
-
-            items.sort(function (a, b) {
-                return new Date(b.createdAt || 0) -
-                    new Date(a.createdAt || 0);
-            });
-
+            result = responseText ? JSON.parse(responseText) : {};
         } catch (error) {
-            console.error('Gagal mengambil histori:', error);
-            showError(error.message || 'Gagal memuat histori.');
-        } finally {
-            isLoading = false;
-            render();
+            throw new Error("Server mengembalikan respons bukan JSON.");
         }
-    }
-
-    async function deleteHistoryFromAPI(item) {
-        const headers = await getAuthHeaders();
-
-        const response = await fetch(
-            `/api/history/${encodeURIComponent(item.id)}`,
-            {
-                method: 'DELETE',
-                headers: headers
-            }
-        );
-
-        const data = await response.json().catch(() => ({}));
 
         if (!response.ok) {
             throw new Error(
-                data.message || 'Gagal menghapus histori.'
+                result.message ||
+                result.detail ||
+                "Permintaan ke server gagal."
             );
         }
 
-        return data;
+        return result;
+    }
+
+    // =====================================
+    // LOAD HISTORY DARI BACKEND
+    // =====================================
+
+    async function loadHistory() {
+
+        list.replaceChildren();
+
+        emptyState.hidden = true;
+        noResult.hidden = true;
+
+        list.appendChild(
+            createText(
+                "p",
+                "history-loading",
+                "Loading analysis history..."
+            )
+        );
+
+        try {
+
+            const result = await apiRequest("/api/history");
+
+            items = Array.isArray(result.history)
+            ? result.history
+            : [];
+            
+            console.log("DATA HISTORY:", JSON.stringify(result, null, 2));
+
+            items.sort(function (a, b) {
+                return new Date(getCreatedAt(b) || 0) -
+                    new Date(getCreatedAt(a) || 0);
+            });
+
+            render();
+
+        } catch (error) {
+
+            console.error("Gagal mengambil History:", error);
+
+            list.replaceChildren();
+
+            countBadge.textContent = "0 analyses in total";
+
+            emptyState.hidden = true;
+            noResult.hidden = true;
+
+            list.appendChild(
+                createText(
+                    "p",
+                    "history-error",
+                    error.message || "Gagal memuat histori analisis."
+                )
+            );
+        }
     }
 
     // =====================================
@@ -136,34 +146,48 @@ document.addEventListener('DOMContentLoaded', function () {
     // =====================================
 
     function formatDate(value) {
-        if (!value) return '-';
+
+        if (!value) return "-";
 
         const date = new Date(value);
 
-        if (Number.isNaN(date.getTime())) return '-';
+        if (Number.isNaN(date.getTime())) return "-";
 
-        return date.toLocaleDateString('en-US', {
-            month: 'short',
-            day: 'numeric',
-            year: 'numeric'
+        return date.toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric"
         });
     }
 
     function createText(tag, className, text) {
+
         const element = document.createElement(tag);
 
         if (className) {
             element.className = className;
         }
 
-        element.textContent = text ?? '-';
+        element.textContent = text ?? "-";
 
         return element;
     }
 
+    function getCreatedAt(item) {
+
+        return (
+            item.createdAt ||
+            item.created_at ||
+            item.data?.created_at ||
+            item.data?.analysis?.created_at ||
+            null
+        );
+    }
+
     function getAnalysisData(item) {
-        const data = item.data || {};
-        const analysis = data.analysis || {};
+
+        const data = item.data || item;
+        const analysis = data.analysis || data;
 
         return {
             data: data,
@@ -172,6 +196,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function getPriorityIssue(analysis) {
+
         const recommendations = Array.isArray(analysis.recommendations)
             ? analysis.recommendations
             : [];
@@ -186,53 +211,66 @@ document.addEventListener('DOMContentLoaded', function () {
         })[0];
     }
 
-    function showError(message) {
-        list.replaceChildren();
+    function getHistoryId(item) {
 
-        const errorElement = createText(
-            'p',
-            'history-no-result',
-            message
+        return (
+            item.id ||
+            item.analysis_id ||
+            item.data?.analysis_id ||
+            item.data?.analysis?.analysis_id ||
+            null
         );
-
-        errorElement.hidden = false;
-        list.appendChild(errorElement);
     }
 
     // =====================================
-    // CREATE HISTORY CARD
+    // MEMBUAT KARTU HISTORY
     // =====================================
 
     function createCard(item) {
+
         const result = getAnalysisData(item);
         const data = result.data;
         const analysis = result.analysis;
 
         const priorityIssue = getPriorityIssue(analysis);
 
-        const card = document.createElement('article');
-        card.className = 'history-card';
+        const card = document.createElement("article");
+        card.className = "history-card";
+
+        // Nama repository
 
         const repositoryName =
             data.repository ||
             item.repository ||
             item.title ||
-            'Feedback Analysis';
-
-        card.appendChild(
-            createText('h2', 'history-card-title', repositoryName)
-        );
+            "Feedback Analysis";
 
         card.appendChild(
             createText(
-                'p',
-                'history-date',
-                formatDate(analysis.created_at || item.createdAt)
+                "h2",
+                "history-card-title",
+                repositoryName
             )
         );
 
+        // Tanggal analisis
+
         card.appendChild(
-            createText('p', 'history-label', 'Priority Issue')
+            createText(
+                "p",
+                "history-date",
+                formatDate(getCreatedAt(item))
+            )
+        );
+
+        // Priority Issue
+
+        card.appendChild(
+            createText(
+                "p",
+                "history-label",
+                "Priority Issue"
+            )
         );
 
         if (priorityIssue) {
@@ -241,12 +279,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 priorityIssue.category ||
                 priorityIssue.cluster ||
                 priorityIssue.title ||
-                'Priority Issue';
+                "Priority Issue";
 
             card.appendChild(
                 createText(
-                    'p',
-                    'history-priority-category',
+                    "p",
+                    "history-priority-category",
                     category
                 )
             );
@@ -255,22 +293,23 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (priorityIssue.issue_count !== undefined) {
                 issueDetails.push(
-                    priorityIssue.issue_count + ' related issues'
+                    priorityIssue.issue_count + " related issues"
                 );
             }
 
             if (priorityIssue.percentage !== undefined) {
                 issueDetails.push(
-                    priorityIssue.percentage + '%'
+                    priorityIssue.percentage + "%"
                 );
             }
 
             if (issueDetails.length > 0) {
+
                 card.appendChild(
                     createText(
-                        'p',
-                        'history-issue-info',
-                        issueDetails.join(' · ')
+                        "p",
+                        "history-issue-info",
+                        issueDetails.join(" · ")
                     )
                 );
             }
@@ -279,52 +318,69 @@ document.addEventListener('DOMContentLoaded', function () {
 
             card.appendChild(
                 createText(
-                    'p',
-                    'history-priority-category',
-                    'Priority issue is not available.'
+                    "p",
+                    "history-priority-category",
+                    "Priority issue is not available."
                 )
             );
-
         }
 
+        // Recommendation
+
         card.appendChild(
-            createText('p', 'history-label', 'Recommendation')
+            createText(
+                "p",
+                "history-label",
+                "Recommendation"
+            )
         );
 
         card.appendChild(
             createText(
-                'p',
-                'history-value',
+                "p",
+                "history-value",
                 priorityIssue
                     ? (
                         priorityIssue.recommendation ||
                         priorityIssue.description ||
-                        'Recommendation is not available.'
+                        "Recommendation is not available."
                     )
-                    : 'Recommendation is not available.'
+                    : "Recommendation is not available."
             )
         );
 
-        const actions = document.createElement('div');
-        actions.className = 'history-card-actions';
+        // Tombol aksi
 
-        const viewButton = document.createElement('button');
-        viewButton.type = 'button';
-        viewButton.className = 'history-view-button';
-        viewButton.textContent = 'View Results';
+        const actions = document.createElement("div");
+        actions.className = "history-card-actions";
 
-        viewButton.addEventListener('click', function () {
+        // View Results
+
+        const viewButton = document.createElement("button");
+
+        viewButton.type = "button";
+        viewButton.className = "history-view-button";
+        viewButton.textContent = "View Results";
+
+        viewButton.addEventListener("click", function () {
             viewResults(item);
         });
 
-        const deleteButton = document.createElement('button');
-        deleteButton.type = 'button';
-        deleteButton.className = 'history-delete-button';
+        // Delete
 
-        deleteButton.setAttribute('aria-label', 'Delete analysis');
+        const deleteButton = document.createElement("button");
+
+        deleteButton.type = "button";
+        deleteButton.className = "history-delete-button";
+
+        deleteButton.setAttribute(
+            "aria-label",
+            "Delete analysis"
+        );
+
         deleteButton.innerHTML = TRASH_ICON;
 
-        deleteButton.addEventListener('click', function () {
+        deleteButton.addEventListener("click", function () {
             deleteItem(item, deleteButton);
         });
 
@@ -341,66 +397,87 @@ document.addEventListener('DOMContentLoaded', function () {
     // =====================================
 
     function viewResults(item) {
+
         try {
+
             const result = getAnalysisData(item);
 
-            if (
-                !result.analysis ||
-                !Array.isArray(result.analysis.recommendations)
-            ) {
-                alert('AI analysis data could not be found.');
+            if (!Array.isArray(result.analysis.recommendations)) {
+                alert("AI analysis data could not be found.");
                 return;
             }
+
+            // Penyimpanan sementara untuk halaman Analysis.
+            // History tetap tersimpan di backend / Firestore.
 
             sessionStorage.setItem(
                 ANALYSIS_KEY,
                 JSON.stringify(result.data)
             );
 
-            window.location.assign('/analysis');
+            window.location.assign("/analysis");
 
         } catch (error) {
-            console.error('Gagal membuka hasil analisis:', error);
+
+            console.error("Gagal membuka hasil analisis:", error);
 
             alert(
-                'Hasil analisis tidak dapat dibuka. Silakan coba lagi.'
+                "Hasil analisis tidak dapat dibuka. Silakan coba lagi."
             );
         }
     }
 
     // =====================================
-    // DELETE HISTORY
+    // DELETE HISTORY DARI BACKEND
     // =====================================
 
     async function deleteItem(item, button) {
+
+        const analysisId = getHistoryId(item);
+
+        if (!analysisId) {
+            alert("ID analisis tidak ditemukan.");
+            return;
+        }
+
         const repositoryName =
             item.title ||
             item.repository ||
             item.data?.repository ||
-            '';
+            "analisis ini";
 
         if (!window.confirm(
-            'Hapus analisis "' + repositoryName + '" dari histori?'
+            `Hapus analisis "${repositoryName}" dari histori?`
         )) {
             return;
         }
 
-        button.disabled = true;
-
         try {
-            await deleteHistoryFromAPI(item);
+
+            button.disabled = true;
+
+            await apiRequest(
+                `/api/history/${encodeURIComponent(analysisId)}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+            // Perbarui tampilan setelah server berhasil menghapus.
 
             items = items.filter(function (entry) {
-                return entry.id !== item.id;
+                return getHistoryId(entry) !== analysisId;
             });
 
             render();
 
         } catch (error) {
-            console.error('Gagal menghapus histori:', error);
+
+            console.error("Gagal menghapus History:", error);
 
             alert(
-                error.message || 'Histori gagal dihapus. Silakan coba lagi.'
+                error.message ||
+                "History gagal dihapus. Silakan coba kembali."
             );
 
             button.disabled = false;
@@ -412,6 +489,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // =====================================
 
     function render() {
+
         const keyword = searchInput.value
             .trim()
             .toLowerCase();
@@ -419,33 +497,27 @@ document.addEventListener('DOMContentLoaded', function () {
         countBadge.textContent =
             items.length +
             (items.length === 1
-                ? ' analysis in total'
-                : ' analyses in total');
+                ? " analysis in total"
+                : " analyses in total");
 
         list.replaceChildren();
 
-        if (isLoading) {
-            emptyState.hidden = true;
-            noResult.hidden = true;
-
-            list.appendChild(
-                createText('p', 'history-no-result', 'Loading history...')
-            );
-
-            return;
-        }
-
         if (items.length === 0) {
+
             emptyState.hidden = false;
             noResult.hidden = true;
+
             return;
         }
 
         emptyState.hidden = true;
 
         const filtered = items.filter(function (item) {
+
             const result = getAnalysisData(item);
-            const priorityIssue = getPriorityIssue(result.analysis);
+            const analysis = result.analysis;
+
+            const priorityIssue = getPriorityIssue(analysis);
 
             const searchableText = [
                 result.data.repository,
@@ -456,7 +528,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 priorityIssue?.title,
                 priorityIssue?.recommendation,
                 priorityIssue?.description
-            ].join(' ').toLowerCase();
+            ].join(" ").toLowerCase();
 
             return searchableText.includes(keyword);
         });
@@ -468,33 +540,22 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    searchInput.addEventListener('input', render);
-
     // =====================================
-    // INITIALIZE
+    // EVENT DAN FIREBASE AUTHENTICATION
     // =====================================
 
-    async function initializeHistory() {
-        try {
-            currentUser = await waitForUser();
-            await loadHistory();
+    searchInput.addEventListener("input", render);
 
-        } catch (error) {
-            console.error('History initialization error:', error);
+    // Tunggu Firebase memastikan status login pengguna.
 
-            isLoading = false;
-            items = [];
+    onAuthStateChanged(auth, function (user) {
 
-            countBadge.textContent = '0 analyses in total';
-            emptyState.hidden = true;
-            noResult.hidden = true;
-
-            showError(
-                error.message || 'Silakan login kembali untuk melihat histori.'
-            );
+        if (!user) {
+            window.location.assign("/login");
+            return;
         }
-    }
 
-    initializeHistory();
+        loadHistory();
+    });
 
 });

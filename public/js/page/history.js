@@ -61014,6 +61014,15 @@ var __webpack_exports__ = {};
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _firebase__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../firebase */ "./resources/js/firebase.js");
 /* harmony import */ var firebase_auth__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! firebase/auth */ "./node_modules/firebase/auth/dist/esm/index.esm.js");
+<<<<<<< HEAD
+=======
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
+>>>>>>> ef244d3cf78bd51aaac71269eac3415de4635b03
 function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
 function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
@@ -61026,6 +61035,7 @@ function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 
 
+<<<<<<< HEAD
 document.addEventListener('DOMContentLoaded', function () {
   var ANALYSIS_KEY = 'feedbackriseAnalysis';
   var list = document.getElementById('historyList');
@@ -61035,16 +61045,31 @@ document.addEventListener('DOMContentLoaded', function () {
   var noResult = document.getElementById('historyNoResult');
   if (!list || !countBadge || !searchInput || !emptyState || !noResult) {
     console.error('Elemen halaman histori tidak ditemukan.');
+=======
+document.addEventListener("DOMContentLoaded", function () {
+  var ANALYSIS_KEY = "feedbackriseAnalysis";
+  var list = document.getElementById("historyList");
+  var countBadge = document.getElementById("historyCount");
+  var searchInput = document.getElementById("historySearch");
+  var emptyState = document.getElementById("historyEmpty");
+  var noResult = document.getElementById("historyNoResult");
+  if (!list || !countBadge || !searchInput || !emptyState || !noResult) {
+    console.error("Elemen halaman histori tidak ditemukan.");
+>>>>>>> ef244d3cf78bd51aaac71269eac3415de4635b03
     return;
   }
   var TRASH_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + '<path d="M9 3h6l1 1.5h4V7H4V4.5h4L9 3z"/>' + '<path d="M5.5 8.5h13l-1 12a1.5 1.5 0 0 1-1.5 1.4H8a1.5 1.5 0 0 1-1.5-1.4l-1-12z"/>' + '</svg>';
   var items = [];
+<<<<<<< HEAD
   var currentUser = null;
   var isLoading = true;
+=======
+>>>>>>> ef244d3cf78bd51aaac71269eac3415de4635b03
 
   // =====================================
   // FIREBASE AUTHENTICATION
   // =====================================
+<<<<<<< HEAD
 
   function waitForUser() {
     return new Promise(function (resolve, reject) {
@@ -61073,10 +61098,25 @@ document.addEventListener('DOMContentLoaded', function () {
       return _regenerator().w(function (_context) {
         while (1) switch (_context.n) {
           case 0:
+=======
+  function getAuthToken() {
+    return _getAuthToken.apply(this, arguments);
+  } // =====================================
+  // REQUEST API
+  // =====================================
+  function _getAuthToken() {
+    _getAuthToken = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+      var currentUser;
+      return _regenerator().w(function (_context) {
+        while (1) switch (_context.n) {
+          case 0:
+            currentUser = _firebase__WEBPACK_IMPORTED_MODULE_0__.auth.currentUser;
+>>>>>>> ef244d3cf78bd51aaac71269eac3415de4635b03
             if (currentUser) {
               _context.n = 1;
               break;
             }
+<<<<<<< HEAD
             throw new Error('Silakan login kembali.');
           case 1:
             _context.n = 2;
@@ -61128,11 +61168,70 @@ document.addEventListener('DOMContentLoaded', function () {
             items.sort(function (a, b) {
               return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
             });
+=======
+            throw new Error("Sesi pengguna tidak ditemukan. Silakan login kembali.");
+          case 1:
+            if (currentUser.uid) {
+              _context.n = 2;
+              break;
+            }
+            throw new Error("Firebase UID tidak ditemukan.");
+          case 2:
+            _context.n = 3;
+            return currentUser.getIdToken();
+          case 3:
+            return _context.a(2, _context.v);
+        }
+      }, _callee);
+    }));
+    return _getAuthToken.apply(this, arguments);
+  }
+  function apiRequest(_x) {
+    return _apiRequest.apply(this, arguments);
+  } // =====================================
+  // LOAD HISTORY DARI BACKEND
+  // =====================================
+  function _apiRequest() {
+    _apiRequest = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(url) {
+      var options,
+        token,
+        response,
+        responseText,
+        result,
+        _args2 = arguments,
+        _t;
+      return _regenerator().w(function (_context2) {
+        while (1) switch (_context2.p = _context2.n) {
+          case 0:
+            options = _args2.length > 1 && _args2[1] !== undefined ? _args2[1] : {};
+            _context2.n = 1;
+            return getAuthToken();
+          case 1:
+            token = _context2.v;
+            _context2.n = 2;
+            return fetch(url, _objectSpread(_objectSpread({}, options), {}, {
+              headers: _objectSpread({
+                Accept: "application/json",
+                "Content-Type": "application/json",
+                Authorization: "Bearer ".concat(token)
+              }, options.headers || {})
+            }));
+          case 2:
+            response = _context2.v;
+            _context2.n = 3;
+            return response.text();
+          case 3:
+            responseText = _context2.v;
+            result = {};
+            _context2.p = 4;
+            result = responseText ? JSON.parse(responseText) : {};
+>>>>>>> ef244d3cf78bd51aaac71269eac3415de4635b03
             _context2.n = 6;
             break;
           case 5:
             _context2.p = 5;
             _t = _context2.v;
+<<<<<<< HEAD
             console.error('Gagal mengambil histori:', _t);
             showError(_t.message || 'Gagal memuat histori.');
           case 6:
@@ -61195,6 +61294,74 @@ document.addEventListener('DOMContentLoaded', function () {
       month: 'short',
       day: 'numeric',
       year: 'numeric'
+=======
+            throw new Error("Server mengembalikan respons bukan JSON.");
+          case 6:
+            if (response.ok) {
+              _context2.n = 7;
+              break;
+            }
+            throw new Error(result.message || result.detail || "Permintaan ke server gagal.");
+          case 7:
+            return _context2.a(2, result);
+        }
+      }, _callee2, null, [[4, 5]]);
+    }));
+    return _apiRequest.apply(this, arguments);
+  }
+  function loadHistory() {
+    return _loadHistory.apply(this, arguments);
+  } // =====================================
+  // HELPER
+  // =====================================
+  function _loadHistory() {
+    _loadHistory = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
+      var result, _t2;
+      return _regenerator().w(function (_context3) {
+        while (1) switch (_context3.p = _context3.n) {
+          case 0:
+            list.replaceChildren();
+            emptyState.hidden = true;
+            noResult.hidden = true;
+            list.appendChild(createText("p", "history-loading", "Loading analysis history..."));
+            _context3.p = 1;
+            _context3.n = 2;
+            return apiRequest("/api/history");
+          case 2:
+            result = _context3.v;
+            items = Array.isArray(result.history) ? result.history : [];
+            console.log("DATA HISTORY:", JSON.stringify(result, null, 2));
+            items.sort(function (a, b) {
+              return new Date(getCreatedAt(b) || 0) - new Date(getCreatedAt(a) || 0);
+            });
+            render();
+            _context3.n = 4;
+            break;
+          case 3:
+            _context3.p = 3;
+            _t2 = _context3.v;
+            console.error("Gagal mengambil History:", _t2);
+            list.replaceChildren();
+            countBadge.textContent = "0 analyses in total";
+            emptyState.hidden = true;
+            noResult.hidden = true;
+            list.appendChild(createText("p", "history-error", _t2.message || "Gagal memuat histori analisis."));
+          case 4:
+            return _context3.a(2);
+        }
+      }, _callee3, null, [[1, 3]]);
+    }));
+    return _loadHistory.apply(this, arguments);
+  }
+  function formatDate(value) {
+    if (!value) return "-";
+    var date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "-";
+    return date.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric"
+>>>>>>> ef244d3cf78bd51aaac71269eac3415de4635b03
     });
   }
   function createText(tag, className, text) {
@@ -61202,12 +61369,25 @@ document.addEventListener('DOMContentLoaded', function () {
     if (className) {
       element.className = className;
     }
+<<<<<<< HEAD
     element.textContent = text !== null && text !== void 0 ? text : '-';
     return element;
   }
   function getAnalysisData(item) {
     var data = item.data || {};
     var analysis = data.analysis || {};
+=======
+    element.textContent = text !== null && text !== void 0 ? text : "-";
+    return element;
+  }
+  function getCreatedAt(item) {
+    var _item$data, _item$data2;
+    return item.createdAt || item.created_at || ((_item$data = item.data) === null || _item$data === void 0 ? void 0 : _item$data.created_at) || ((_item$data2 = item.data) === null || _item$data2 === void 0 || (_item$data2 = _item$data2.analysis) === null || _item$data2 === void 0 ? void 0 : _item$data2.created_at) || null;
+  }
+  function getAnalysisData(item) {
+    var data = item.data || item;
+    var analysis = data.analysis || data;
+>>>>>>> ef244d3cf78bd51aaac71269eac3415de4635b03
     return {
       data: data,
       analysis: analysis
@@ -61222,6 +61402,7 @@ document.addEventListener('DOMContentLoaded', function () {
       return Number(b.issue_count || 0) - Number(a.issue_count || 0);
     })[0];
   }
+<<<<<<< HEAD
   function showError(message) {
     list.replaceChildren();
     var errorElement = createText('p', 'history-no-result', message);
@@ -61231,6 +61412,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // =====================================
   // CREATE HISTORY CARD
+=======
+  function getHistoryId(item) {
+    var _item$data3, _item$data4;
+    return item.id || item.analysis_id || ((_item$data3 = item.data) === null || _item$data3 === void 0 ? void 0 : _item$data3.analysis_id) || ((_item$data4 = item.data) === null || _item$data4 === void 0 || (_item$data4 = _item$data4.analysis) === null || _item$data4 === void 0 ? void 0 : _item$data4.analysis_id) || null;
+  }
+
+  // =====================================
+  // MEMBUAT KARTU HISTORY
+>>>>>>> ef244d3cf78bd51aaac71269eac3415de4635b03
   // =====================================
 
   function createCard(item) {
@@ -61238,6 +61428,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var data = result.data;
     var analysis = result.analysis;
     var priorityIssue = getPriorityIssue(analysis);
+<<<<<<< HEAD
     var card = document.createElement('article');
     card.className = 'history-card';
     var repositoryName = data.repository || item.repository || item.title || 'Feedback Analysis';
@@ -61277,6 +61468,68 @@ document.addEventListener('DOMContentLoaded', function () {
     deleteButton.setAttribute('aria-label', 'Delete analysis');
     deleteButton.innerHTML = TRASH_ICON;
     deleteButton.addEventListener('click', function () {
+=======
+    var card = document.createElement("article");
+    card.className = "history-card";
+
+    // Nama repository
+
+    var repositoryName = data.repository || item.repository || item.title || "Feedback Analysis";
+    card.appendChild(createText("h2", "history-card-title", repositoryName));
+
+    // Tanggal analisis
+
+    card.appendChild(createText("p", "history-date", formatDate(getCreatedAt(item))));
+
+    // Priority Issue
+
+    card.appendChild(createText("p", "history-label", "Priority Issue"));
+    if (priorityIssue) {
+      var category = priorityIssue.category || priorityIssue.cluster || priorityIssue.title || "Priority Issue";
+      card.appendChild(createText("p", "history-priority-category", category));
+      var issueDetails = [];
+      if (priorityIssue.issue_count !== undefined) {
+        issueDetails.push(priorityIssue.issue_count + " related issues");
+      }
+      if (priorityIssue.percentage !== undefined) {
+        issueDetails.push(priorityIssue.percentage + "%");
+      }
+      if (issueDetails.length > 0) {
+        card.appendChild(createText("p", "history-issue-info", issueDetails.join(" · ")));
+      }
+    } else {
+      card.appendChild(createText("p", "history-priority-category", "Priority issue is not available."));
+    }
+
+    // Recommendation
+
+    card.appendChild(createText("p", "history-label", "Recommendation"));
+    card.appendChild(createText("p", "history-value", priorityIssue ? priorityIssue.recommendation || priorityIssue.description || "Recommendation is not available." : "Recommendation is not available."));
+
+    // Tombol aksi
+
+    var actions = document.createElement("div");
+    actions.className = "history-card-actions";
+
+    // View Results
+
+    var viewButton = document.createElement("button");
+    viewButton.type = "button";
+    viewButton.className = "history-view-button";
+    viewButton.textContent = "View Results";
+    viewButton.addEventListener("click", function () {
+      viewResults(item);
+    });
+
+    // Delete
+
+    var deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "history-delete-button";
+    deleteButton.setAttribute("aria-label", "Delete analysis");
+    deleteButton.innerHTML = TRASH_ICON;
+    deleteButton.addEventListener("click", function () {
+>>>>>>> ef244d3cf78bd51aaac71269eac3415de4635b03
       deleteItem(item, deleteButton);
     });
     actions.appendChild(viewButton);
@@ -61292,6 +61545,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function viewResults(item) {
     try {
       var result = getAnalysisData(item);
+<<<<<<< HEAD
       if (!result.analysis || !Array.isArray(result.analysis.recommendations)) {
         alert('AI analysis data could not be found.');
         return;
@@ -61301,11 +61555,30 @@ document.addEventListener('DOMContentLoaded', function () {
     } catch (error) {
       console.error('Gagal membuka hasil analisis:', error);
       alert('Hasil analisis tidak dapat dibuka. Silakan coba lagi.');
+=======
+      if (!Array.isArray(result.analysis.recommendations)) {
+        alert("AI analysis data could not be found.");
+        return;
+      }
+
+      // Penyimpanan sementara untuk halaman Analysis.
+      // History tetap tersimpan di backend / Firestore.
+
+      sessionStorage.setItem(ANALYSIS_KEY, JSON.stringify(result.data));
+      window.location.assign("/analysis");
+    } catch (error) {
+      console.error("Gagal membuka hasil analisis:", error);
+      alert("Hasil analisis tidak dapat dibuka. Silakan coba lagi.");
+>>>>>>> ef244d3cf78bd51aaac71269eac3415de4635b03
     }
   }
 
   // =====================================
+<<<<<<< HEAD
   // DELETE HISTORY
+=======
+  // DELETE HISTORY DARI BACKEND
+>>>>>>> ef244d3cf78bd51aaac71269eac3415de4635b03
   // =====================================
   function deleteItem(_x2, _x3) {
     return _deleteItem.apply(this, arguments);
@@ -61314,6 +61587,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // =====================================
   function _deleteItem() {
     _deleteItem = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4(item, button) {
+<<<<<<< HEAD
       var _item$data;
       var repositoryName, _t2;
       return _regenerator().w(function (_context4) {
@@ -61333,15 +61607,54 @@ document.addEventListener('DOMContentLoaded', function () {
           case 3:
             items = items.filter(function (entry) {
               return entry.id !== item.id;
+=======
+      var _item$data5;
+      var analysisId, repositoryName, _t3;
+      return _regenerator().w(function (_context4) {
+        while (1) switch (_context4.p = _context4.n) {
+          case 0:
+            analysisId = getHistoryId(item);
+            if (analysisId) {
+              _context4.n = 1;
+              break;
+            }
+            alert("ID analisis tidak ditemukan.");
+            return _context4.a(2);
+          case 1:
+            repositoryName = item.title || item.repository || ((_item$data5 = item.data) === null || _item$data5 === void 0 ? void 0 : _item$data5.repository) || "analisis ini";
+            if (window.confirm("Hapus analisis \"".concat(repositoryName, "\" dari histori?"))) {
+              _context4.n = 2;
+              break;
+            }
+            return _context4.a(2);
+          case 2:
+            _context4.p = 2;
+            button.disabled = true;
+            _context4.n = 3;
+            return apiRequest("/api/history/".concat(encodeURIComponent(analysisId)), {
+              method: "DELETE"
+            });
+          case 3:
+            // Perbarui tampilan setelah server berhasil menghapus.
+
+            items = items.filter(function (entry) {
+              return getHistoryId(entry) !== analysisId;
+>>>>>>> ef244d3cf78bd51aaac71269eac3415de4635b03
             });
             render();
             _context4.n = 5;
             break;
           case 4:
             _context4.p = 4;
+<<<<<<< HEAD
             _t2 = _context4.v;
             console.error('Gagal menghapus histori:', _t2);
             alert(_t2.message || 'Histori gagal dihapus. Silakan coba lagi.');
+=======
+            _t3 = _context4.v;
+            console.error("Gagal menghapus History:", _t3);
+            alert(_t3.message || "History gagal dihapus. Silakan coba kembali.");
+>>>>>>> ef244d3cf78bd51aaac71269eac3415de4635b03
             button.disabled = false;
           case 5:
             return _context4.a(2);
@@ -61352,6 +61665,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   function render() {
     var keyword = searchInput.value.trim().toLowerCase();
+<<<<<<< HEAD
     countBadge.textContent = items.length + (items.length === 1 ? ' analysis in total' : ' analyses in total');
     list.replaceChildren();
     if (isLoading) {
@@ -61360,6 +61674,10 @@ document.addEventListener('DOMContentLoaded', function () {
       list.appendChild(createText('p', 'history-no-result', 'Loading history...'));
       return;
     }
+=======
+    countBadge.textContent = items.length + (items.length === 1 ? " analysis in total" : " analyses in total");
+    list.replaceChildren();
+>>>>>>> ef244d3cf78bd51aaac71269eac3415de4635b03
     if (items.length === 0) {
       emptyState.hidden = false;
       noResult.hidden = true;
@@ -61368,8 +61686,14 @@ document.addEventListener('DOMContentLoaded', function () {
     emptyState.hidden = true;
     var filtered = items.filter(function (item) {
       var result = getAnalysisData(item);
+<<<<<<< HEAD
       var priorityIssue = getPriorityIssue(result.analysis);
       var searchableText = [result.data.repository, item.repository, item.title, priorityIssue === null || priorityIssue === void 0 ? void 0 : priorityIssue.category, priorityIssue === null || priorityIssue === void 0 ? void 0 : priorityIssue.cluster, priorityIssue === null || priorityIssue === void 0 ? void 0 : priorityIssue.title, priorityIssue === null || priorityIssue === void 0 ? void 0 : priorityIssue.recommendation, priorityIssue === null || priorityIssue === void 0 ? void 0 : priorityIssue.description].join(' ').toLowerCase();
+=======
+      var analysis = result.analysis;
+      var priorityIssue = getPriorityIssue(analysis);
+      var searchableText = [result.data.repository, item.repository, item.title, priorityIssue === null || priorityIssue === void 0 ? void 0 : priorityIssue.category, priorityIssue === null || priorityIssue === void 0 ? void 0 : priorityIssue.cluster, priorityIssue === null || priorityIssue === void 0 ? void 0 : priorityIssue.title, priorityIssue === null || priorityIssue === void 0 ? void 0 : priorityIssue.recommendation, priorityIssue === null || priorityIssue === void 0 ? void 0 : priorityIssue.description].join(" ").toLowerCase();
+>>>>>>> ef244d3cf78bd51aaac71269eac3415de4635b03
       return searchableText.includes(keyword);
     });
     noResult.hidden = filtered.length > 0;
@@ -61377,6 +61701,7 @@ document.addEventListener('DOMContentLoaded', function () {
       list.appendChild(createCard(item));
     });
   }
+<<<<<<< HEAD
   searchInput.addEventListener('input', render);
 
   // =====================================
@@ -61419,6 +61744,24 @@ document.addEventListener('DOMContentLoaded', function () {
     return _initializeHistory.apply(this, arguments);
   }
   initializeHistory();
+=======
+
+  // =====================================
+  // EVENT DAN FIREBASE AUTHENTICATION
+  // =====================================
+
+  searchInput.addEventListener("input", render);
+
+  // Tunggu Firebase memastikan status login pengguna.
+
+  (0,firebase_auth__WEBPACK_IMPORTED_MODULE_1__.onAuthStateChanged)(_firebase__WEBPACK_IMPORTED_MODULE_0__.auth, function (user) {
+    if (!user) {
+      window.location.assign("/login");
+      return;
+    }
+    loadHistory();
+  });
+>>>>>>> ef244d3cf78bd51aaac71269eac3415de4635b03
 });
 })();
 

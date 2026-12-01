@@ -19,3 +19,4 @@ ai-service/serviceAccountKey.json
 # Python cache
 __pycache__/
 *.py[cod]
+tests/bdd/.auth/

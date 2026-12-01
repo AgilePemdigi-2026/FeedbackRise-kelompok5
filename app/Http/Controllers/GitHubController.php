@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 class GitHubController extends Controller
 {
@@ -229,6 +230,11 @@ class GitHubController extends Controller
                 );
 
         } catch (ConnectionException $exception) {
+            Log::error('FeedbackRise AI Service connection failed', [
+                'url' => config('services.ai.url'),
+                'error' => $exception->getMessage(),
+            ]);
+
             return response()->json([
                 'message' => 'AI Service tidak terhubung atau terlalu lama merespons.',
                 'service' => 'ai'
