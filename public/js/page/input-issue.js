@@ -1,71 +1,50 @@
+/******/ (() => { // webpackBootstrap
+var __webpack_exports__ = {};
+/*!******************************************!*\
+  !*** ./resources/js/page/input-issue.js ***!
+  \******************************************/
 document.addEventListener('DOMContentLoaded', function () {
+  var profileButton = document.getElementById('profileButton');
+  var profileMenu = document.getElementById('profileMenu');
+  var logoutButton = document.getElementById('logoutButton');
+  var issueForm = document.getElementById('issueForm');
+  var issueUrl = document.getElementById('issueUrl');
 
-    const profileButton = document.getElementById('profileButton');
-    const profileMenu = document.getElementById('profileMenu');
+  /* Profile menu */
 
-    const logoutButton = document.getElementById('logoutButton');
+  profileButton.addEventListener('click', function (event) {
+    event.stopPropagation();
+    profileMenu.classList.toggle('show');
+  });
 
-    const issueForm = document.getElementById('issueForm');
-    const issueUrl = document.getElementById('issueUrl');
+  /* Close profile menu */
 
+  document.addEventListener('click', function (event) {
+    if (!profileButton.contains(event.target) && !profileMenu.contains(event.target)) {
+      profileMenu.classList.remove('show');
+    }
+  });
 
-    /* Profile menu */
+  /* Logout */
 
-    profileButton.addEventListener('click', function (event) {
+  logoutButton.addEventListener('click', function () {
+    var confirmation = confirm('Apakah kamu yakin ingin logout?');
+    if (confirmation) {
+      window.location.href = '/login';
+    }
+  });
 
-        event.stopPropagation();
+  /* Input issue */
 
-        profileMenu.classList.toggle('show');
-
-    });
-
-
-    /* Close profile menu */
-
-    document.addEventListener('click', function (event) {
-
-        if (
-            !profileButton.contains(event.target) &&
-            !profileMenu.contains(event.target)
-        ) {
-            profileMenu.classList.remove('show');
-        }
-
-    });
-
-
-    /* Logout */
-
-    logoutButton.addEventListener('click', function () {
-
-        const confirmation = confirm(
-            'Apakah kamu yakin ingin logout?'
-        );
-
-        if (confirmation) {
-            window.location.href = '/login';
-        }
-
-    });
-
-
-    /* Input issue */
-
-    issueForm.addEventListener('submit', function (event) {
-
-        const url = issueUrl.value.trim();
-
-        if (url === '') {
-
-            event.preventDefault();
-
-            alert('Silakan masukkan URL issue terlebih dahulu.');
-
-            issueUrl.focus();
-
-            return;
-        }
-
-    });
-
+  issueForm.addEventListener('submit', function (event) {
+    var url = issueUrl.value.trim();
+    if (url === '') {
+      event.preventDefault();
+      alert('Silakan masukkan URL issue terlebih dahulu.');
+      issueUrl.focus();
+      return;
+    }
+  });
 });
+/******/ })()
+;

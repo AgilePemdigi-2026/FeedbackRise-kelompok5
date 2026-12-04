@@ -1,5 +1,12 @@
 {
     "/js/app.js": "/js/app.js",
     "/js/page/home.js": "/js/page/home.js",
-    "/js/page/history.js": "/js/page/history.js"
+    "/js/page/history.js": "/js/page/history.js",
+    "/js/components/navbar.js": "/js/components/navbar.js",
+    "/js/page/input-issue.js": "/js/page/input-issue.js",
+    "/js/page/analysis.js": "/js/page/analysis.js",
+    "/css/analysis.css": "/css/analysis.css",
+    "/css/input-issue.css": "/css/input-issue.css",
+    "/css/history.css": "/css/history.css",
+    "/css/home.css": "/css/home.css"
 }

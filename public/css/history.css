@@ -114,7 +114,13 @@
     color: #111;
     font-family: inherit;
     font-size: 11px;
-    appearance: none;
+    -webkit-appearance: none;
+       -moz-appearance: none;
+            appearance: none;
+}
+
+.history-search input::-moz-placeholder {
+    color: #626a7b;
 }
 
 .history-search input::placeholder {
@@ -124,7 +130,8 @@
 /* Hilangkan tombol X bawaan browser */
 
 .history-search input::-webkit-search-cancel-button {
-    appearance: none;
+    -webkit-appearance: none;
+            appearance: none;
 }
 
 .history-search:focus-within {
