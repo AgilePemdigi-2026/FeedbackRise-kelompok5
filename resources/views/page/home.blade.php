@@ -215,6 +215,14 @@
                                 issue categories for easier analysis.
                             </p>
 
+                            <div class="card-icon" aria-hidden="true">
+                                <svg width="53" height="53" viewBox="0 0 48 48" fill="none" stroke="#e85d2a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 8h25a4 4 0 0 1 4 4v17a4 4 0 0 1-4 4H19l-8 7v-7H7a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4Z"/>
+                                    <path d="M14 16h15M14 22h11M19 28h10"/>
+                                    <path d="M36 19h5a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4h-2v4l-6-4h-8"/>
+                                </svg>
+                            </div>
+
                         </article>
 
                         <!-- Priority Detection -->
@@ -227,6 +235,15 @@
                                 on frequency, severity, trend, and impact.
                             </p>
 
+                            <div class="card-icon" aria-hidden="true">
+                                <svg width="53" height="53" viewBox="0 0 48 48" fill="none" stroke="#e85d2a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="19" cy="18" r="10"/>
+                                    <path d="m26 25 12 12M15 18h8M19 14v8"/>
+                                    <path d="M29 7h11v26H29M33 13h4M33 18h4M33 23h4"/>
+                                    <path d="M8 34h15M8 39h19"/>
+                                </svg>
+                            </div>
+
                         </article>
 
                         <!-- Actionable Recommendations -->
@@ -238,6 +255,14 @@
                                 Provides suggested actions to help developers
                                 address high-priority issues.
                             </p>
+
+                            <div class="card-icon" aria-hidden="true">
+                                <svg width="53" height="53" viewBox="0 0 48 48" fill="none" stroke="#e85d2a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M24 4 28 8l6-1 2 6 6 3-2 6 2 6-6 3-2 6-6-1-4 4-4-4-6 1-2-6-6-3 2-6-2-6 6-3 2-6 6 1Z"/>
+                                    <path d="m18 22 4 4 8-9"/>
+                                    <path d="M8 36h9l4 4h13l6-6-3-3-7 4H22"/>
+                                </svg>
+                            </div>
 
                         </article>
 
@@ -279,6 +304,13 @@
                                 complaints, or requests.
                             </p>
 
+                            <div class="card-icon" aria-hidden="true">
+                                <svg width="43" height="43" viewBox="0 0 48 48" fill="none" stroke="#e85d2a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M24 31V7M15 16l9-9 9 9"/>
+                                    <path d="M10 25v12a4 4 0 0 0 4 4h20a4 4 0 0 0 4-4V25"/>
+                                </svg>
+                            </div>
+
                         </article>
 
                         <!-- Step 2 -->
@@ -291,6 +323,14 @@
                                 identifies issue priorities.
                             </p>
 
+                            <div class="card-icon" aria-hidden="true">
+                                <svg width="43" height="43" viewBox="0 0 48 48" fill="none" stroke="#e85d2a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="18" cy="18" r="10"/>
+                                    <path d="m25 25 11 11M14 18h8M18 14v8"/>
+                                    <path d="M29 6h11v28H29M32 13h5M32 18h5M32 23h5"/>
+                                </svg>
+                            </div>
+
                         </article>
 
                         <!-- Step 3 -->
@@ -302,6 +342,13 @@
                                 View key issues, priorities, and
                                 recommended actions.
                             </p>
+
+                            <div class="card-icon" aria-hidden="true">
+                                <svg width="43" height="43" viewBox="0 0 48 48" fill="none" stroke="#e85d2a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 7h24v35H12z"/>
+                                    <path d="m16 15 2 2 4-5M25 15h7M16 24l2 2 4-5M25 24h7M16 33l2 2 4-5M25 33h7"/>
+                                </svg>
+                            </div>
 
                         </article>
 
