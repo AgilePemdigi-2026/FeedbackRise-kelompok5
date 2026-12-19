@@ -29,8 +29,19 @@ document.addEventListener("DOMContentLoaded", function () {
     // =====================================
 
     async function getAuthToken() {
-
-        const currentUser = auth.currentUser;
+        const currentUser = await new Promise((resolve, reject) => {
+            const unsubscribe = onAuthStateChanged(
+                auth,
+                (user) => {
+                    unsubscribe();
+                    resolve(user);
+                },
+                (error) => {
+                    unsubscribe();
+                    reject(error);
+                }
+            );
+        });
 
         if (!currentUser) {
             throw new Error(
